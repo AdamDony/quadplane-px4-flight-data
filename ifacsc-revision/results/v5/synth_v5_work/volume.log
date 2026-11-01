@@ -1,0 +1,5 @@
+pass 1 alpha_d 0.125: optimal (92 s)
+pass 1: delta_rho 0.0169, delta_P 0.0025, verified alpha 0.10498046875, eps 3934.9272630958453, c_sat 1.0000, mu4 0.1411
+pass 2 alpha_t 0.125: optimal (91 s)
+pass 2: delta_P 0.0024, verified alpha 0.129638671875, eps 3934.9272630958453
+volume stage saved

@@ -1,0 +1,20 @@
+{
+ "delta_check": {
+  "delta_in_pass2_sdp": 0.0024550724770821108,
+  "delta_P_final": 0.0024262960512508973,
+  "holds": true,
+  "note": "Proposition 3 needs delta >= delta_rho for W = P: the SDP delta (from pass 1) against delta_P of the final P"
+ },
+ "theta_q_box": {
+  "theta_q_deg": 8.498360655737704,
+  "setpoint_at_theta_q_deg": 10.491803278688526,
+  "rate_box_interval_at_theta_q_deg": [
+   10.491803236196722,
+   10.491803272703763
+  ],
+  "rate_box_feasible_at_theta_q": true,
+  "rate_box_feasible_0p01deg_above": false,
+  "box_deg": 30.0,
+  "note": "at |theta| = theta_q the rate rows leave one setpoint, (theta_q + qbar/kappa_hi)/g_hi; the box stays hard if it is inside +-30 deg"
+ }
+}

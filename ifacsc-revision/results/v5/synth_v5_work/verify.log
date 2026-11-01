@@ -1,0 +1,3 @@
+grid_1mps {'n': 10240, 'max_eig_Mi': -0.013544412823558533, 'n_violating': 0, 'worst': {'V': 6.0, 'loop_corner': {'kappa': 6.25, 'g': 1.42, 'tau_c': 0.25, 'beta_c': 0.474, 'tau_r': 0.22499999999999998, 'beta_r': 1.15}, 'aero_corner': 0}}
+grid_0p5mps {'n': 19456, 'max_eig_Mi': -0.013544412823558533, 'n_violating': 0, 'worst': {'V': 6.0, 'loop_corner': {'kappa': 6.25, 'g': 1.42, 'tau_c': 0.25, 'beta_c': 0.474, 'tau_r': 0.22499999999999998, 'beta_r': 1.15}, 'aero_corner': 0}}
+direct 0.1 m/s: {'n': 93184, 'max_eig': -1.4332696826463787, 'at_V': 6.0, 'n_violating': 0}

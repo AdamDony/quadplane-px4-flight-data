@@ -1,0 +1,23 @@
+{
+ "feas": {
+  "n_theta_above_thq": 1572,
+  "n_rate_box_infeasible": 1572,
+  "rate_box_infeasible_equals_theta_above_thq": true,
+  "n_theta_le_thq": 2428,
+  "feasible_frac_theta_le_thq": 0.9584019769357496,
+  "n_lift_in_iis": 17
+ },
+ "look_at": [
+  "The certified rate is 0.130 1/s at R_u x 1 (submitted 0.151, v4 0.0368). The gain is as stiff as the submitted one: the rotor command answers 1 deg of flight-path error with 17.5 N (submitted 17.6 N, v4 0.74 N).",
+  "c* = 1.000 is set by the inputs, not by the safe set: rotor command saturation (1.0000) and the rate row at g = 1.42 (1.0000) give the same level, because the volume SDP makes both pairs tight. The lift condition alone allows 2.04 (1.14 with m_4 = 3 N).",
+  "The pitch gain 4.79 comes from Lemma 6 on the pitch-down row (4.790), not from the pitch-row lemma (3.068). Rule S6 takes the larger one, so the text must name both bounds.",
+  "The rate rows keep the hard QP feasible only for |theta| <= 8.50 deg (submitted 16.6 deg, v4 7.44 deg). On the samples of S the hard QP is feasible on 58.2 %, on 95.8 % of the 2428 samples with |theta| <= theta_q, and on all 89 samples within 100 c of the schedule. The 1572 samples where the rate rows and the box have no solution are exactly those with |theta| > theta_q.",
+  "Proposition 4(ii) now gives an admissible reference rate on the whole schedule: |rho_dot| <= 0.0110 m/s^2 (0.0210 below the wing-borne speed). The trim has no bias because g_hat is the nominal g. A 6 to 15 m/s transition at this rate takes 821 s. The 10 s transitions of the simulations reach x~'P x~ = 46.7 (93 c), so safety during them still rests on Theorem 1(b).",
+  "The 3 N of M3 covers 0.028 g of accelerometer error alone on S, and none with the thrust-state error (12.1 N pusher, 9.6 N rotors). On the tube it covers 0.034 g, or 0.021 g with the thrust-state error.",
+  "The M3 lift gain is 151.5 1/s (3.03 per 20 ms tick; v4 306 1/s). M3 should still be checked in the Monte Carlo before it is shown as the worked case.",
+  "Nominal-polar rows would need m_4 = 41.7 N at the M1 gain; the Lemma 6 fixed point 20.7 N is above h_4^min = 5.97 N, so no gain exists. Both exceed the 11.77 N lift margin at trim. The argument of the response letter holds.",
+  "P1 and P2 are physical bounds, not data bounds. Appendix A must say so (results/v5/ident_v5.md Section 3): the rotor lag is not identifiable from this log and the transition fits give 1.0 to 2.0 s; the lower end of 1/kappa comes from the logged PX4 gains, and the one back-transition fit (0.142 s, R^2 0.15) lies outside it.",
+  "Not run on v5: the final evaluation (code_v5/final_eval.py, rules E0 to E9) and the independent checker (code_v5/check_synth_v5.py, which still checks rules K and L and needs P1 and P2 before use)."
+ ],
+ "source": "code_v5/synth_v5_notes.py"
+}

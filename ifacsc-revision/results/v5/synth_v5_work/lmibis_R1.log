@@ -1,0 +1,6 @@
+  alpha 0.5000: infeasible (79 s)
+  alpha 0.2500: optimal (93 s)
+  alpha 0.3750: infeasible (81 s)
+  alpha 0.3125: infeasible (81 s)
+  alpha 0.2812: infeasible (82 s)
+s=1: alpha_max = 0.25

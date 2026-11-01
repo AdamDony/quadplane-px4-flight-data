@@ -1,0 +1,32 @@
+{
+ "rscale": 1.0,
+ "alpha_max": 0.25,
+ "alpha_next_infeasible": 0.28125,
+ "solves": [
+  {
+   "alpha": 0.5,
+   "status": "infeasible",
+   "time_s": 78.62716007232666
+  },
+  {
+   "alpha": 0.25,
+   "status": "optimal",
+   "time_s": 93.16689395904541
+  },
+  {
+   "alpha": 0.375,
+   "status": "infeasible",
+   "time_s": 80.98978114128113
+  },
+  {
+   "alpha": 0.3125,
+   "status": "infeasible",
+   "time_s": 80.68817830085754
+  },
+  {
+   "alpha": 0.28125,
+   "status": "infeasible",
+   "time_s": 81.95666885375977
+  }
+ ]
+}

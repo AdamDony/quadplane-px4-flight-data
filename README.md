@@ -186,3 +186,9 @@ journal's author-rights policy.
 **Md Nur-A-Adam Dony** — `mdony42@tntech.edu`
 Department of Electrical and Computer Engineering,
 Tennessee Technological University, Cookeville, TN, USA
+
+## IFAC J. Systems and Control revision (tag `ifacsc-revision-1`)
+
+The folder [`ifacsc-revision/`](ifacsc-revision/README.md) holds the identification, synthesis, simulation and figure code
+of the revised IFAC J. Systems and Control manuscript IFACSC-D-26-00899, with every result file. The raw PX4 logs of the
+15 sessions with transitions are in [`data/archive/`](data/archive/).

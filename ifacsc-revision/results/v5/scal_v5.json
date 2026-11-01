@@ -1,0 +1,113 @@
+{
+ "description": "Timings of the v5 certificate for Section 10.2 (tab:scal). Read from the stage files of the v5 build in results/v5/synth_v5_work/ (no stage was rerun) and, for the model-independent check rows, from results/scalability.json. Written 1 Nov 2026.",
+ "machine": "Apple M2 laptop (MacBook Pro Mac14,7), 8 cores; SDPs with CVXPY and Clarabel, one BLAS thread (results/scalability.md header; code_v5/synth_v5.py)",
+ "full-family LMI solve s": {
+  "value": 89.42225694656372,
+  "print": "89",
+  "source": "synth_v5_work/lmi0_R1.json alpha0.time_s (one SDP, 10240 vertex LMIs, common P at alpha = 0)"
+ },
+ "full-family vertex build s": {
+  "value": 1.5464739799499512,
+  "source": "synth_v5_work/lmi0_R1.json build_s"
+ },
+ "bisection s": {
+  "value": 415.4286823272705,
+  "print": "415",
+  "n_solves": 5,
+  "solves": [
+   {
+    "alpha": 0.5,
+    "status": "infeasible",
+    "time_s": 78.62716007232666
+   },
+   {
+    "alpha": 0.25,
+    "status": "optimal",
+    "time_s": 93.16689395904541
+   },
+   {
+    "alpha": 0.375,
+    "status": "infeasible",
+    "time_s": 80.98978114128113
+   },
+   {
+    "alpha": 0.3125,
+    "status": "infeasible",
+    "time_s": 80.68817830085754
+   },
+   {
+    "alpha": 0.28125,
+    "status": "infeasible",
+    "time_s": 81.95666885375977
+   }
+  ],
+  "source": "synth_v5_work/lmibis_R1.json solves[].time_s, sum of the 5 SDP solves of the rate bisection"
+ },
+ "volume SDP s": {
+  "value": 182.17327737808228,
+  "print": "182",
+  "passes": 2,
+  "pass1_s": 91.57340812683105,
+  "pass2_s": 90.59986925125122,
+  "stage_total_s": 249.60663604736328,
+  "source": "synth_v5_work/volume.json pass1.time_s + pass2.time_s (both passes of eq:sdp_vol; the stage total 249.6 s also samples the remainder)"
+ },
+ "constraint generation SDPs": {
+  "value": 9,
+  "source": "synth_v5_work/cg.json n_solves"
+ },
+ "constraint generation matrices": {
+  "value": 66,
+  "source": "synth_v5_work/cg.json n_matrices (21 initial + the added vertex LMIs)"
+ },
+ "constraint generation active vertices": {
+  "value": 45,
+  "source": "synth_v5_work/cg.json n_active_vertices (macro \\cgVert)"
+ },
+ "constraint generation seconds": {
+  "value": 3.5469839572906494,
+  "print": "3.5",
+  "source": "synth_v5_work/cg.json total_s (the 9 SDP solves and the checks on all 10240 vertices; pass-2 volume SDP only)"
+ },
+ "relative P difference": {
+  "value": 9.787782695350761e-07,
+  "print": "1.0\\times10^{-6}",
+  "source": "synth_v5_work/cg.json rel_frobenius_diff_vs_full_family_P"
+ },
+ "constraint generation P passes eq:Mi": {
+  "n_pass_10240": 10240,
+  "n_pass_19456": 19456,
+  "max_eig_Mi_19456": -0.013543563332389276,
+  "source": "synth_v5_work/cg.json"
+ },
+ "Prop. 1 check s (0.5 m/s grid)": {
+  "value": [
+   0.0231,
+   0.03424387500854209
+  ],
+  "print": "0.023 to 0.034",
+  "source": "results/scalability.json verify_stored_certificate.batched_19456_s, two timing runs; the cost of the check of eq:Mi does not depend on the matrix values, so the timing of the submitted certificate applies to the v5 P"
+ },
+ "Prop. 1 check us per vertex": {
+  "value": [
+   1.2,
+   2.177331542441152
+  ],
+  "source": "results/scalability.json verify_stored_certificate.batched_us_per_vertex"
+ },
+ "0.1 m/s grid": "not timed: the v5 build checks the 93184 vertices of the 0.1 m/s grid directly (A'P + PA + 2 alpha P < 0, synth_v5_work/verify.json direct_0p1mps) inside the verify stage, without a separate timer; the row is left out of tab:scal",
+ "total offline s": {
+  "value": 972.7692103385925,
+  "print": "970 (printed with approx.; covers Algorithm 1 lines 2 to 12 plus the cg, prop4 and cor2 analysis stages)",
+  "source": "wall clock from results/v5/ident_v5.json (written 00:41:23) to synth_v5_work/post.json (written 00:57:36): all stages of Algorithm 1 (trim to post) run back to back, with process pools of up to 5 workers in the region and feasibility stages"
+ },
+ "tab:scal rows": {
+  "One SDP solve": "\\scalvFullSolveS = 89",
+  "Rate bisection": "\\scalvFullBisS = 415",
+  "Volume SDP, two passes": "\\scalvFullVolS = 182",
+  "constraint generation": "\\scalvCgSdp = 9 SDPs, \\scalvCgMat = 66 LMIs, \\scalvCgS = 3.5 s",
+  "0.5 m/s grid check": "\\scalvChkHalfS = 0.023 to 0.034 s",
+  "Algorithm 1 total": "\\scalvTotalS = 970 (approx.)",
+  "relative P difference": "\\scalvCgRelP = 1.0e-6"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "nominal_front": {
+  "changed_ticks": 1,
+  "lift_min": 11.411753483980121,
+  "alpha_max_deg": 0.3197625165754837,
+  "gam_min_deg": -0.3560427287873737,
+  "Vc_max": 91.67924131024726
+ },
+ "nominal_back": {
+  "changed_ticks": 3,
+  "lift_min": 11.500987661584347,
+  "alpha_max_deg": 0.5092352670606732,
+  "gam_min_deg": -0.4751086463456589,
+  "Vc_max": 91.54586197731469
+ },
+ "e_lift_loss": {
+  "lyap": {
+   "lift_min": -11.781692295020797,
+   "lift_neg_s": 0.18,
+   "Tr_cmd_max": 63.705247999824266,
+   "Tr_cmd_largest_tick_change": 4.501214121730262,
+   "Tr_cmd_reversals_over_5N": 0
+  },
+  "M1": {
+   "lift_min": -11.78169229493443,
+   "lift_neg_s": 0.02,
+   "Tr_cmd_max": 118.84651532424378,
+   "Tr_cmd_largest_tick_change": 111.89723825636754,
+   "Tr_cmd_reversals_over_5N": 2
+  },
+  "M3": {
+   "lift_min": -11.781692304611667,
+   "lift_neg_s": 0.02,
+   "Tr_cmd_max": 118.84651532408509,
+   "Tr_cmd_largest_tick_change": 110.63021418082361,
+   "Tr_cmd_reversals_over_5N": 4
+  }
+ },
+ "d_back_climb8": {
+  "lyap": {
+   "lift_min": -6.899359537293634,
+   "lift_neg_s": 0.74,
+   "Tr_cmd_max": 63.713864373029956,
+   "Tr_cmd_largest_tick_change": 2.4232670949595354,
+   "Tr_cmd_reversals_over_5N": 0
+  },
+  "M1": {
+   "lift_min": 0.47128127314675794,
+   "lift_neg_s": 0.0,
+   "Tr_cmd_max": 63.71403045663549,
+   "Tr_cmd_largest_tick_change": 1.528950953870029,
+   "Tr_cmd_reversals_over_5N": 0
+  },
+  "M3": {
+   "lift_min": 3.16932059107819,
+   "lift_neg_s": 0.0,
+   "Tr_cmd_max": 63.71411900817849,
+   "Tr_cmd_largest_tick_change": 4.626374138166315,
+   "Tr_cmd_reversals_over_5N": 0
+  }
+ },
+ "feas": {
+  "bins_plotted": 10
+ },
+ "region": {
+  "c": 0.5000000000010008,
+  "c_star": 1.0000000000020015,
+  "half_extent_gamma_deg": 0.4836766525760032,
+  "half_extent_theta_deg": 0.2927051142522365,
+  "half_extent_V": 0.24277941008975595,
+  "half_extent_Tr": 4.8661997734908375
+ },
+ "archive": {
+  "medians_percent": {
+   "front_measured": 15.1,
+   "front_kinematic": 10.3,
+   "back_measured": 14.57071547420965,
+   "back_kinematic": 6.294892915980231,
+   "level cruise_measured": 12.6,
+   "level cruise_kinematic": 0.0
+  },
+  "n_cruise_windows": 39
+ }
+}

@@ -1,0 +1,5 @@
+{'c_sat': 1.0000000000020015, 'mu4': 0.13323402177264804, 'c_safe': 1.0000000000020015, 'c_safe_m4_3': 1.0000000000020015, 'c_star': 1.0000000000020015, 'c_star_binding': 'c_sat: sat_Tr_cmd', 'c': 0.5000000000010008, 'half_extents': {'V_mps': 0.24277941008975595, 'gamma_deg': 0.4836766525760032, 'theta_deg': 0.2927051142522365, 'Tc_N': 2.023000248294101, 'Tr_N': 4.8661997734908375}}
+pitch: {'a_upper_row': 2.3013078470824953, 'a_lower_row': 3.06841046277666, 'common': 3.06841046277666} a_p 4.79 {'theta_lo_deg': -8.291972503786555, 'theta_hi_deg': 8.850052429220552, 'theta_q_deg': 8.498360655737704, 'joint_lo_deg': -8.291972503786555, 'joint_hi_deg': 8.498360655737704}
+gains M1: {'th_hi': (4.79, 0), 'th_lo': (4.79, 0), 'al': (12.579, 0), 'gam_hi': (5.0, 5.065), 'gam_lo': (5.0, 5.063), 'lift': (75.443, 0)} | lift thr M1 4.978872600099953 | M3 a4 151.52849154929478 thr 5.478872600099953
+M1 idle nominal failures 0 | random failures above threshold 0
+M3 idle nominal failures 0 | random failures above threshold 0

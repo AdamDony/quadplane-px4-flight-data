@@ -1,0 +1,497 @@
+{
+ "description": "R2.2: scalability of the vertex certificate. Timing of vertex build and verification, constraint-generation synthesis versus full-family SDPs, support-constraint count.",
+ "machine": "Apple M2, 8 cores, 8 GB RAM; Python 3.10, numpy 2.2.6 (OpenBLAS, 1 thread), cvxpy 1.7.5, Clarabel 0.11.1. Other jobs were running; timings varied by up to a factor 1.7 between two runs.",
+ "family": {
+  "per_grid_point": "2^10 = 1024 (2^6 loop/actuator corners x 2^4 local-polar corners)",
+  "grid_points": 10,
+  "n_vertices": 10240,
+  "verification_grid_vertices": 19456,
+  "count_formula": "N = M * 2^p, M airspeed grid points, p interval parameters entering the Jacobian"
+ },
+ "build": {
+  "fd_run1_s": 0.899,
+  "fd_run1_us_per_vertex": 87.8,
+  "fd_run2_s": 1.534384708997095,
+  "fd_run2_us_per_vertex": 149.84225673799756,
+  "blocks_run1_s": 0.073,
+  "blocks_run1_us_per_vertex": 7.13,
+  "blocks_run2_s": 0.12803945799532812,
+  "blocks_run2_us_per_vertex": 12.503853319856262,
+  "blocks_identical_to_fd": true,
+  "logged_sep_2026_s": 1.5,
+  "note": "blocks: rows 1-2 depend only on the 16 aero corners and rows 3-5 only on the 64 loop corners, so 80 Jacobian evaluations per grid point instead of 1024"
+ },
+ "verify_stored_certificate": {
+  "alpha": 0.15117187499999998,
+  "eps": 2468.340467068651,
+  "delta_P": 0.0031348099503584557,
+  "max_eig_10240": -0.007810967052140245,
+  "pass_10240": 10240,
+  "max_eig_19456": -0.007810967052140245,
+  "pass_19456": 19456,
+  "worst_vertex_airspeed": 6.0,
+  "alpha_reverified_finer_bisection": 0.15150146484375002,
+  "batched_10240_s": [
+   0.01231,
+   0.022295874994597398
+  ],
+  "batched_us_per_vertex": [
+   1.2,
+   2.177331542441152
+  ],
+  "python_loop_us_per_vertex": [
+   7.5,
+   12.695206737589615
+  ],
+  "batched_19456_s": [
+   0.0231,
+   0.03424387500854209
+  ],
+  "eps_search_80_values_19456_s": [
+   1.51,
+   2.0691319170000497
+  ]
+ },
+ "verify_scale_up": {
+  "method": "10240 true closed-loop vertex matrices tiled to the target count (cost per check does not depend on the values)",
+  "run1": {
+   "2^16": {
+    "single_core_s": 0.814,
+    "eight_proc_s": 0.291
+   },
+   "2^20": {
+    "single_core_s": 15.08,
+    "eight_proc_s": 2.47
+   }
+  },
+  "run2": {
+   "2^16": {
+    "single_core_s": 0.81293258300866,
+    "eight_proc_s": 0.2353197500051465
+   },
+   "2^20": {
+    "single_core_s": 12.891134334000526,
+    "eight_proc_s": 2.761057541007176
+   }
+  },
+  "per_matrix_us_by_state_dim": {
+   "n5": {
+    "per_matrix_us": 1.355477020403839,
+    "decision_variables": 15
+   },
+   "n9": {
+    "per_matrix_us": 3.4757499693949256,
+    "decision_variables": 45
+   },
+   "n12": {
+    "per_matrix_us": 5.7054214477325615,
+    "decision_variables": 78
+   }
+  }
+ },
+ "full_family_reference": {
+  "logged_sep_2026": {
+   "bisection_s": 649,
+   "volume_sdp_s": 276,
+   "common_P_solve_s": [
+    103,
+    109
+   ],
+   "source": "notes/old-chat-context.md and code/stage1_final.log, sensitivity.log"
+  },
+  "today": {
+   "feas_alpha_0p4375": {
+    "status": "optimal",
+    "total_s": 62.96662858298805,
+    "solver_s": 15.333967916,
+    "max_eig_check": 6.226819619821466e-10
+   },
+   "feas_alpha_0p46875": {
+    "status": "infeasible",
+    "total_s": 58.203931750002084,
+    "solver_s": 9.657948668
+   },
+   "vol1": {
+    "total_s": 67.17460850000498,
+    "solver_s": 13.415368461
+   },
+   "vol2": {
+    "total_s": 68.42761787500058,
+    "solver_s": 11.995396836,
+    "peak_rss_GB": 1.134526464
+   },
+   "feas_alpha0p25_N_10240_peak_rss_GB": 0.985,
+   "time_vs_N": {
+    "N": [
+     1280,
+     2560,
+     5120,
+     10240
+    ],
+    "total_s": [
+     2.3314351249864558,
+     6.075762082997244,
+     18.05262324999785,
+     58.16306258300028
+    ],
+    "solver_s": [
+     0.843762002,
+     1.897213663,
+     4.659541,
+     10.830217708
+    ],
+    "exponent_total": 1.6294829770397792,
+    "exponent_solver": 1.2565540878714088
+   }
+  },
+  "bisection_today_estimate_s": 363.5116809989704
+ },
+ "constraint_generation": {
+  "rule": "start: nominal model plus 20 one-at-a-time extremes at 15 m/s (21 matrices); each iteration verifies all 10240 vertices and adds the most violated vertex at each airspeed that has a violation (at most 10)",
+  "tolerance": "vertex counted as violated if lambda_max(LMI) + eta > 1e-6 (feasibility SDP, eta 1e-3) or 1e-7 (volume SDPs, eta 1e-4); same eta margin as the full SDP",
+  "bisection": {
+   "alpha_max_cg": 0.4375,
+   "alpha_max_full": 0.4375,
+   "total_s": 4.272209542003111,
+   "sdp_solves": 30,
+   "vertices_used": 92,
+   "max_matrices_per_solve": 113,
+   "steps": [
+    {
+     "alpha": 0.0,
+     "result": "feasible on all vertices",
+     "solves": 5,
+     "matrices_last": 46,
+     "time_s": 0.585047125001438
+    },
+    {
+     "alpha": 0.5,
+     "result": "infeasible on the active set (hence on the full family)",
+     "solves": 2,
+     "matrices_last": 56,
+     "time_s": 0.15863279199402314
+    },
+    {
+     "alpha": 0.25,
+     "result": "feasible on all vertices",
+     "solves": 6,
+     "matrices_last": 77,
+     "time_s": 0.6661237919906853
+    },
+    {
+     "alpha": 0.375,
+     "result": "feasible on all vertices",
+     "solves": 7,
+     "matrices_last": 95,
+     "time_s": 1.028153833001852
+    },
+    {
+     "alpha": 0.4375,
+     "result": "feasible on all vertices",
+     "solves": 9,
+     "matrices_last": 113,
+     "time_s": 1.6592691249970812
+    },
+    {
+     "alpha": 0.46875,
+     "result": "infeasible on the active set (hence on the full family)",
+     "solves": 1,
+     "matrices_last": 113,
+     "time_s": 0.1748902090039337
+    }
+   ],
+   "rel_diff_P_vs_full_at_0p4375": 2.3302110069305547e-06
+  },
+  "pass1": {
+   "alpha_d": 0.219,
+   "solves": 12,
+   "matrices": 95,
+   "vertices_used": 74,
+   "total_s": 2.021268374999636,
+   "rel_diff_Q_vs_full": 3.9195295589075e-07,
+   "delta_rho": 0.023668615686612025,
+   "delta_P": 0.0029016552222113096,
+   "alpha_verified": 0.19590234375,
+   "eps": 3116.52694492943,
+   "remainder_sampling_s": 4.450318959003198,
+   "eps_bisection_s": 16.088264334000996
+  },
+  "pass2": {
+   "alpha_t": 0.15,
+   "solves": 13,
+   "matrices": 93,
+   "vertices_used": 72,
+   "total_s": 2.30043812499207,
+   "solve_time_per_iteration_s": [
+    0.06365308399836067,
+    0.08659120900847483,
+    0.09420704099466093,
+    0.10303987500083167,
+    0.13273529199068435,
+    0.1324991669971496,
+    0.15329720800218638,
+    0.17103170900372788,
+    0.16304529199260287,
+    0.18321724999987055,
+    0.18458191701211035,
+    0.18646804100717418,
+    0.19109270800254308
+   ],
+   "verify_time_per_iteration_s": [
+    0.013345875006052665,
+    0.013578875004895963,
+    0.013024416999542154,
+    0.01313241699244827,
+    0.013207833006163128,
+    0.012891791004221886,
+    0.013070499990135431,
+    0.012897209002403542,
+    0.012611625003046356,
+    0.012336792002315633,
+    0.012741458005621098,
+    0.012860375005402602,
+    0.012737999990349635
+   ],
+   "violated_per_iteration": [
+    10219,
+    7703,
+    6392,
+    4490,
+    2180,
+    563,
+    103,
+    28,
+    8,
+    2,
+    4,
+    2,
+    0
+   ],
+   "alpha_verified": 0.15117187499999998,
+   "eps": 2468.340467068651,
+   "delta_P": 0.003134809252104429,
+   "final_check": {
+    "max_eig_10240": -0.007810684685642297,
+    "n_pass_10240": 10240,
+    "max_eig_19456": -0.007810684685642297,
+    "n_pass_19456": 19456
+   },
+   "rel_diff_P_vs_full_today": 3.6297656604083303e-06,
+   "rel_diff_P_vs_stored": 4.314172159904578e-06,
+   "max_rel_eig_diff_vs_stored": 4.606061758253865e-06,
+   "trace_Q": {
+    "cg": 0.5064413587545256,
+    "stored": 0.5064413095257356,
+    "full_today": 0.5064413586509432
+   },
+   "stored": {
+    "alpha": 0.15117187499999998,
+    "eps": 2468.340467068651,
+    "delta_P": 0.0031348099503584557
+   },
+   "airspeeds_of_added_vertices": [
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0
+   ]
+  },
+  "minimal_start_variant": {
+   "start": "nominal model at 15 m/s only; add the single most violated vertex per iteration",
+   "solves": 18,
+   "matrices": 18,
+   "total_s": 1.3510502919962164,
+   "rel_diff_P_vs_pass2": 2.185290031924263e-06
+  },
+  "support": {
+   "n_support_vertex_lmis": 9,
+   "of_matrices": 93,
+   "n_active_inclusions": 1,
+   "active_inclusions": [
+    "sat_Tr_cmd"
+   ],
+   "decision_variables": 15,
+   "bound": "Calafiore and Campi (2005), Theorem 2: at most as many support constraints as decision variables"
+  }
+ },
+ "projections": {
+  "2^16_per_grid_point": {
+   "N": 655360,
+   "verify_measured_single_core_s": 0.81293258300866,
+   "verify_measured_8proc_s": 0.2353197500051465,
+   "build_fd_projected_single_core_s": 98.20062137581408,
+   "build_blocks_projected_single_core_s": 8.194525311701,
+   "full_sdp_one_solve_projected_s": 51025.44340336794,
+   "full_sdp_peak_memory_projected_GB": 72.609693696,
+   "cg_pass2_projected_8proc_s": 5.659156750066905,
+   "cg_pass2_projected_single_core_s": 13.16812357911258,
+   "note": "CG projection assumes the same number of iterations as at 2^10 (13) and 0.2 s per small SDP; full-SDP time uses the fitted exponent and memory is a linear extrapolation of the measured peak RSS."
+  },
+  "2^20_per_grid_point": {
+   "N": 10485760,
+   "verify_measured_single_core_s": 12.891134334000526,
+   "verify_measured_8proc_s": 2.761057541007176,
+   "build_fd_projected_single_core_s": 1571.2099420130253,
+   "build_blocks_projected_single_core_s": 131.112404987216,
+   "full_sdp_one_solve_projected_s": 4676057.053216806,
+   "full_sdp_peak_memory_projected_GB": 1161.755099136,
+   "cg_pass2_projected_8proc_s": 38.49374803309329,
+   "cg_pass2_projected_single_core_s": 170.18474634200683,
+   "note": "CG projection assumes the same number of iterations as at 2^10 (13) and 0.2 s per small SDP; full-SDP time uses the fitted exponent and memory is a linear extrapolation of the measured peak RSS."
+  }
+ },
+ "side_finding_lemma2": {
+  "text": "Lemma 2(ii) and Sec. 3.2 say the vertices are the corners of the LIFTED box (kappa, kappa*g, lambda_c, lambda_c*beta_c, lambda_r, lambda_r*beta_r). The code (synth_final.py) uses the corners of the PHYSICAL box (kappa, g, tau_c, beta_c, tau_r, beta_r). The Jacobian is multi-affine in the physical parameters, so the physical corners are a valid (and tighter) cover. The stored P does NOT pass on the lifted-box corners.",
+  "lifted_box": {
+   "lifted_intervals": {
+    "kappa": [
+     0.6666666666666666,
+     5.0
+    ],
+    "kg": [
+     0.2333333333333333,
+     5.0
+    ],
+    "lc": [
+     1.3333333333333333,
+     4.0
+    ],
+    "lcbc": [
+     1.0424830496832724,
+     4.872550850950182
+    ],
+    "lr": [
+     4.444444444444445,
+     13.333333333333334
+    ],
+    "lrbr": [
+     3.7777777777777777,
+     15.333333333333332
+    ]
+   },
+   "n": 10240,
+   "max_eig_at_alpha_with_remainder": 162.94800725048606,
+   "n_fail_at_alpha": 5716,
+   "max_eig_alpha0_no_remainder": 154.8929820717118,
+   "n_fail_alpha0": 4740,
+   "n_closed_loop_unstable": 0
+  }
+ },
+ "references": [
+  {
+   "key": "Gahinet1996",
+   "doi": "10.1109/9.486646",
+   "checked": "Crossref",
+   "status": "confirmed",
+   "unconfirmed": "content claim from knowledge; abstract not accessible"
+  },
+  {
+   "key": "Scherer2001",
+   "doi": "10.1016/S0005-1098(00)00176-X",
+   "checked": "Crossref, Semantic Scholar",
+   "status": "confirmed",
+   "unconfirmed": "abstract not accessible; claim kept general"
+  },
+  {
+   "key": "Calafiore2005",
+   "doi": "10.1007/s10107-003-0499-y",
+   "checked": "Crossref and paper PDF (Theorem 2, Definition 4)",
+   "status": "confirmed",
+   "unconfirmed": null
+  },
+  {
+   "key": "Calafiore2006",
+   "doi": "10.1109/TAC.2006.875041",
+   "checked": "Crossref",
+   "status": "confirmed",
+   "unconfirmed": "sample-size formula not rechecked"
+  },
+  {
+   "key": "Mutapcic2009",
+   "doi": "10.1080/10556780802712889",
+   "checked": "Crossref",
+   "status": "confirmed",
+   "unconfirmed": "abstract not accessible"
+  },
+  {
+   "key": "BenTal2002",
+   "doi": "10.1137/S1052623400374756",
+   "checked": "Crossref with abstract",
+   "status": "confirmed",
+   "unconfirmed": null
+  },
+  {
+   "key": "Nemirovskii1993",
+   "doi": "10.1007/BF01211741",
+   "checked": "Crossref",
+   "status": "confirmed",
+   "unconfirmed": "abstract not accessible"
+  },
+  {
+   "key": "Stevens2015",
+   "doi": "10.1002/9781119174882",
+   "checked": "Crossref, Wiley product page, library catalogue (3rd ed., Wiley, Hoboken NJ, 2015)",
+   "status": "confirmed",
+   "unconfirmed": "section on decoupling not confirmed; cite book without section"
+  },
+  {
+   "key": "Beard2012 (already cited)",
+   "doi": "10.1515/9781400840601-006 (Ch. 5)",
+   "checked": "Crossref chapter record, Princeton UP page",
+   "status": "confirmed",
+   "unconfirmed": "chapter text not accessible"
+  },
+  {
+   "key": "Etkin1996 (optional)",
+   "doi": null,
+   "checked": "Wiley product page (3rd ed., Oct 1995, ISBN 978-0-471-03418-6)",
+   "status": "partly confirmed",
+   "unconfirmed": "place of publication; section"
+  },
+  {
+   "key": "Scherer1997cdc (optional)",
+   "doi": "10.1109/CDC.1997.657769",
+   "checked": "Crossref (no date), Semantic Scholar (1997)",
+   "status": "partly confirmed",
+   "unconfirmed": "year not in Crossref record"
+  }
+ ],
+ "summary_numbers": {
+  "verify_stored_all_pass": true,
+  "verify_max_eig": -0.0078,
+  "verify_us_per_vertex": [
+   1.2,
+   2.2
+  ],
+  "verify_2e20_per_grid_point_s_one_core": [
+   12.9,
+   15.1
+  ],
+  "verify_2e20_8proc_s": [
+   2.5,
+   2.8
+  ],
+  "cg_final": {
+   "iterations": 13,
+   "vertices": 72,
+   "matrices": 93,
+   "sdp_time_s": 2.3,
+   "alpha": 0.15117,
+   "rel_diff_P_stored": 4.3e-06
+  },
+  "cg_total_sdp_time_s": 8.6,
+  "full_total_sdp_time_today_s": 498,
+  "full_logged_sep_s": "649 + 276 + unlogged pass 2",
+  "support_constraints": {
+   "vertex_lmis": 9,
+   "inclusions": 1,
+   "bound": 15
+  }
+ }
+}

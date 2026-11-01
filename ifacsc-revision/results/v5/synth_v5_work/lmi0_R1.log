@@ -1,0 +1,20 @@
+s=1: 10240 vertices (2 s), slowest vertex mode -0.2700
+s=1: common P at alpha = 0: optimal (89 s)
+       93.76 real        75.24 user        17.79 sys
+           755826688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              969263  page reclaims
+                 207  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  11  voluntary context switches
+               26190  involuntary context switches
+        578867556032  instructions retired
+        182746002116  cycles elapsed
+           982618112  peak memory footprint

@@ -1,0 +1,78 @@
+{
+ "NOM": {
+  "CL0": 1.1389005307099889,
+  "CLa": 3.121559798488083,
+  "CD0": 0.18463002859262553,
+  "k": 0.06035486153614732,
+  "k_c": 37.416689079201205,
+  "k_r": 118.84651532457201,
+  "tau_c": 0.5,
+  "tau_r": 0.15,
+  "kappa": 1.8232792517940961,
+  "g": 0.6457574047178707,
+  "c_th": 0.0,
+  "beta_c": 1.0,
+  "beta_r": 1.0
+ },
+ "HALF": {
+  "CL0": 0.088,
+  "CLa": 0.7803899496220208,
+  "CD0": 0.14,
+  "k": 0.01508871538403683
+ },
+ "KAPPA_INT": [
+  0.4424778761061947,
+  20.0
+ ],
+ "GAIN_INT": [
+  0.2,
+  1.42
+ ],
+ "BETAC_INT": [
+  0.474,
+  1.246
+ ],
+ "BETAR_INT": [
+  0.85,
+  1.15
+ ],
+ "LAMC_INT": [
+  1.3333333333333333,
+  4.0
+ ],
+ "LAMR_INT": [
+  1.0,
+  13.333333333333334
+ ],
+ "ACT_INT": {
+  "kappa": [
+   0.4424778761061947,
+   20.0
+  ],
+  "g": [
+   0.2,
+   1.42
+  ],
+  "tau_c": [
+   0.75,
+   0.25
+  ],
+  "beta_c": [
+   0.474,
+   1.246
+  ],
+  "tau_r": [
+   1.0,
+   0.075
+  ],
+  "beta_r": [
+   0.85,
+   1.15
+  ]
+ },
+ "changes_against_ident_v3": {
+  "HALF": "key order of code/model.py (CL0, CLa, CD0, k); values unchanged",
+  "LAMR_INT": "1/lambda_r upper end 0.996 s -> 1.0 s (rule R6: time constants rounded outward to 0.01); lower end stated 0.075 s kept (R4)"
+ },
+ "source": "code_v3_ident/verify_reident.py from results/v3/ident_v3.json"
+}

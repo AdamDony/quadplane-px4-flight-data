@@ -1,0 +1,112 @@
+"""Writes results/v5/ident_v5.md (short) from results/v5/ident_v5.json. Every number in the report is read from that file.
+v5: replaces the long v4 report writer (code_v4/ident/ident_v4_md.py); the long v4 report stays in results/v4/ident_v4.md.
+Reads only results/v5/ident_v5.json. Writes only results/v5/ident_v5.md."""
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); from _paths import IFAC, REPO, ARCH
+import sys
+sys.dont_write_bytecode = True
+import json
+BASE = IFAC + ""
+J = json.load(open(BASE + "results/v5/ident_v5.json"))
+OUT = BASE + "results/v5/ident_v5.md"
+L = []
+w = L.append
+R5 = J["rule_v5"]; P1, P2 = R5["P1"], R5["P2"]; v4 = J["v4_values"]; ra = J["rule_application"]; px = J["px4_parameters"]
+d1 = P1["data_values_replaced"]; d2 = P2["data_values_replaced"]; jf = ra["tau_r"]["joint_fits"]; att = J["attitude_fit"]
+a2 = J["assumption2"]["rate"]; a2v4 = v4["assumption2_rate"]
+f2 = lambda x: f"{x:.2f}"; f3 = lambda x: f"{x:.3f}"
+
+w("# Table 3 (model class), version 5")
+w("")
+w("For the major revision of IFACSC-D-26-00899.")
+w("Code: `code_v5/ident/rule_v5.py` (the two changes) and `code_v5/ident/ident_v5_md.py` (this report).")
+w("Numbers: `results/v5/ident_v5.json`, keys `rule_v5` (the two changes and the data they replace) and `v4_values` (the replaced v4 ends).")
+w("The file is `results/v4/ident_v4.json` with two interval ends changed. No fit was recomputed. Every other interval and every nominal value is that of v4 (`results/v4/ident_v4.md`).")
+w("")
+w("## 1. The two changes")
+w("")
+w("The flight log cannot bound these two ends. A physical bound is used instead.")
+w("")
+w(f"**P1. Rotor lag.** 1/lambda_r is {f3(P1['interval'][0])} to {f3(P1['interval'][1])} s, nominal {P1['nominal']} s. This is the interval of the submitted paper. v4 had {f3(P1['v4_end_replaced'][0])} to {f2(P1['v4_end_replaced'][1])} s.")
+w("")
+w(f"- The log has {d1['esc_rows']} ESC rows and {d1['rpm_rows']} RPM rows. The rotor speed is not logged.")
+w("- So the lag from the rotor command to the thrust cannot be identified from this log.")
+w(f"- The joint fit of rule L gives {f3(d1['joint_fit_front']['lag_s'])} s on the front window. A first-order lag above one second is long for an electric rotor.")
+w("- The fit may absorb a thrust effect the model does not have, such as the rotor thrust in edgewise flow or the rotor wake on the wing. Without rotor speed this cannot be tested.")
+w("- With the v4 end of 1.49 s, a common P exists only with R_u x 64 (`results/v4/synth_v4.md` Section 4). That gain cannot fly the nominal front transition.")
+w("")
+w(f"**P2. Attitude-loop speed.** The lower end of 1/kappa is {f2(P2['interval'][0])} s, so kappa <= {P2['KAPPA_INT'][1]:.2f} 1/s. v4 had {f2(P2['v4_end_replaced'][0])} s (kappa <= {v4['KAPPA_INT'][1]:.2f} 1/s). The upper end, {f2(P2['upper_end_unchanged'])} s, is unchanged.")
+w("")
+w(f"- The PX4 multicopter angle gain is MC_PITCH_P x 0.2 s / MC_PITCH_TC = {P2['MC_PITCH_P']:.0f} x 0.2 / {P2['MC_PITCH_TC']:.1f} = {P2['kappa_phys']:.2f} 1/s (rule K2).")
+w(f"- 1/{P2['kappa_phys']:.2f} 1/s = {P2['inv_kappa_phys']:.3f} s. Rounded down to 0.01 s, this is {f2(P2['interval'][0])} s.")
+w("- Each PX4 angle loop is proportional and each rate loop has integral action. So the pitch response has a mean delay of at least 1/kappa_phys.")
+w("- The model theta' = kappa (g theta_sp - theta) has mean delay 1/kappa. A first-order model with the mean delay of the cascade therefore has kappa <= kappa_phys (ident_v4.md Section 4).")
+w(f"- The one back-transition point estimate, {f3(d2['back_transition_fit_inv_kappa_s'])} s (R^2 {d2['back_transition_fit_R2']:.2f}), is faster than the cascade allows. It set the v4 end. It is not used.")
+w("")
+w("## 2. Table 3")
+w("")
+w("| Parameter | Estimate | Interval | Source | Rule |")
+w("|---|---|---|---|---|")
+for r in J["table3"]:
+    w(f"| {r['parameter']} | {r['estimate']} | {r['interval']} | {r['source']} | {r['rule']} |")
+w("")
+w("In `model.py` form (keys of `ident_v5.json`):")
+w("")
+w(f"- KAPPA_INT ({J['KAPPA_INT'][0]:.3f}, {J['KAPPA_INT'][1]:.3f}); GAIN_INT ({J['GAIN_INT'][0]:.2f}, {J['GAIN_INT'][1]:.2f}).")
+w(f"- LAMC_INT ({J['LAMC_INT'][0]:.3f}, {J['LAMC_INT'][1]:.3f}); LAMR_INT ({J['LAMR_INT'][0]:.3f}, {J['LAMR_INT'][1]:.3f}).")
+w(f"- BETAC_INT ({J['BETAC_INT'][0]:.3f}, {J['BETAC_INT'][1]:.3f}); BETAR_INT ({J['BETAR_INT'][0]:.3f}, {J['BETAR_INT'][1]:.3f}).")
+w("- NOM and HALF: those of v4.")
+w("")
+w("## 3. What the data show (for Appendix A)")
+w("")
+w("### 3.1 Rotor lag")
+w("")
+w(f"- The log has no rotor speed ({d1['esc_rows']} ESC rows, {d1['rpm_rows']} RPM rows). The rotor input of the model is the normalised mean of the four motor PWM commands. THR_MDL_FAC is {px['parameters']['THR_MDL_FAC']['values'][0]:.0f}, so PX4 applies no thrust curve.")
+w("- The lag can only be fitted from airspeed and flight path on the two transition windows. Such a fit lumps the rotor lag with every thrust effect the model does not have.")
+w("")
+w("| Fit | Window | 1/lambda_r [s] | k_r [N] | Pooled R^2 | Lag +- 3 HAC errors [s] |")
+w("|---|---|---|---|---|---|")
+w(f"| one parameter (v3) | front | {f3(d1['one_parameter_fit_front']['lag_s'])} | nominal (not fitted) | {d1['one_parameter_fit_front']['R2_pooled']:.3f} | - |")
+w(f"| one parameter (v3) | back | {f3(d1['one_parameter_fit_back']['lag_s'])} | nominal (not fitted) | {d1['one_parameter_fit_back']['R2_pooled']:.3f} | - |")
+for key, lab in (("J1|front", "lag and gain (rule L)"), ("J1|back", "lag and gain (rule L)"), ("J2|front", "lag, gain, curved map"), ("J2|back", "lag, gain, curved map")):
+    e = jf[key]
+    w(f"| {lab} | {e['window']} | {f3(e['lag'])} | {e['k_r']:.1f} | {e['R2_pooled']:.3f} | {f2(e['lag_3se'][0])} to {f2(e['lag_3se'][1])} |")
+w("")
+w(f"- The front joint fit is identified. On the back window, lag and gain are almost collinear (HAC correlation {d1['joint_fit_back']['lag_gain_corr_hac']:.3f}), so the back fit is not identified.")
+w(f"- The front curved-map fit reaches the 2.0 s bound of the lag grid.")
+w("- Every fit with pooled R^2 > 0 gives an effective lag of 1.0 to 2.0 s. None is near the stated 0.075 to 0.225 s.")
+w("- So the stated interval is an assumption about the electric rotor, not a result of this log. The fits cannot separate the rotor lag from the thrust effects that the model class does not contain.")
+w("- Disclosure for Appendix A: the rotor lag is not identifiable from this log; the stated interval is kept; the transition fits and their values are reported.")
+w("")
+w("### 3.2 Attitude-loop speed")
+w("")
+w("| Source | 1/kappa [s] | R^2 | Used for the interval |")
+w("|---|---|---|---|")
+w(f"| cruise fit (primary, nominal) | {f3(att['cruise_fw']['tau'])} | {att['cruise_fw']['r2']:.2f} | yes (nominal; upper end by 3 HAC errors) |")
+w(f"| front transition, fixed-wing phase | {f3(att['front_fw']['tau'])} | {att['front_fw']['r2']:.2f} | yes (inside) |")
+w(f"| back transition, multicopter phase | {f3(att['back_mc']['tau'])} | {att['back_mc']['r2']:.2f} | no: faster than the PX4 loop allows (P2) |")
+w(f"| front transition, multicopter phase | {f3(att['front_mc']['tau'])} (grid bound) | {att['front_mc']['r2']:.2f} | no: at the domain bound (v4 rule) |")
+w(f"| cruise windows, 10th to 90th percentile | {f2(d2['window_p10_p90'][0])} to {f2(d2['window_p10_p90'][1])} | - | yes (inside) |")
+w(f"| PX4 multicopter angle gain | {P2['inv_kappa_phys']:.3f} | - | yes: lower end (P2) |")
+w(f"| PX4 fixed-wing angle gain, 1/FW_P_TC | {1 / P2['K_fw_per_s']:.3f} | - | no |")
+w("")
+cr = px["logged_rate_gain_check"]["cruise_fw"]["roll_below_5deg"]
+w(f"- In cruise the logged pitch-rate setpoint follows the pitch error with slope {cr['slope_per_s']:.3f} 1/s (R^2 {cr['R2']:.3f}). That is 1/FW_P_TC = {P2['K_fw_per_s']:.3f} 1/s, so the logged parameters are the gains in use.")
+w(f"- The three-error term alone gives {f2(d2['term_a'][0])} to {f2(d2['term_a'][1])} s. Its lower end is negative, so the data do not bound the lower end. The PX4 gain does.")
+w("- The argument assumes the cascade structure of stock PX4. The firmware is a fork, and its source was not checked.")
+w("")
+w("### 3.3 Effect on Assumption 2 (rate part, g_hat = nominal g)")
+w("")
+w(f"- Closed form kappa_max x max|g/g_hat - 1| x max|theta^t| = {a2['kappa_max']:.2f} x {a2['max_abs_g_over_ghat_minus_1']:.3f} x {a2['max_abs_theta_t_deg']:.2f} deg = {a2['q_closed_form_deg_s']:.1f} deg/s, below {a2['qbar_deg_s']:.0f} deg/s. It holds.")
+w(f"- With the v4 interval it was {a2v4['q_closed_form_deg_s']:.1f} deg/s and failed from {a2v4['first_failing_V']} m/s. v4 therefore needed the trim gain remedy (g_hat = 0.81). v5 does not.")
+w("")
+w("## 4. Against v4 and the published Table 3")
+w("")
+w("| Parameter | Published | v4 | v5 |")
+w("|---|---|---|---|")
+pub = J["published"]
+w(f"| 1/kappa [s] | {1 / pub['KAPPA_INT'][1]:.2f} to {1 / pub['KAPPA_INT'][0]:.2f} | {f2(v4['interval_ends']['inv_kappa'][0])} to {f2(v4['interval_ends']['inv_kappa'][1])} | {f2(J['interval_ends']['inv_kappa'][0])} to {f2(J['interval_ends']['inv_kappa'][1])} |")
+w(f"| kappa [1/s] | {pub['KAPPA_INT'][0]:.3f} to {pub['KAPPA_INT'][1]:.2f} | {v4['KAPPA_INT'][0]:.3f} to {v4['KAPPA_INT'][1]:.2f} | {J['KAPPA_INT'][0]:.3f} to {J['KAPPA_INT'][1]:.2f} |")
+w(f"| 1/lambda_r [s] | {1 / pub['LAMR_INT'][1]:.3f} to {1 / pub['LAMR_INT'][0]:.3f} | {f3(v4['interval_ends']['tau_r'][0])} to {f2(v4['interval_ends']['tau_r'][1])} | {f3(J['interval_ends']['tau_r'][0])} to {f3(J['interval_ends']['tau_r'][1])} |")
+w("| other entries | see ident_v4.md Section 8 | v4 | same as v4 |")
+w("")
+open(OUT, "w").write("\n".join(L)); print("written", OUT)

@@ -1,0 +1,250 @@
+{
+ "A_S_nominal": {
+  "n": 4000,
+  "feasible": 2327,
+  "feasible_frac": 0.58175,
+  "infeasible": {
+   "n": 1673,
+   "iis_family_sets": {
+    "rate, th_lo": 1326,
+    "rate": 111,
+    "al, rate": 88,
+    "rate, th_hi": 68,
+    "al, th_lo": 51,
+    "box, gam_hi, lift": 12,
+    "box, gam_hi, rate": 11,
+    "box, gam_hi, lift, rate": 5,
+    "gam_hi, gam_lo": 1
+   },
+   "removal_sets": {
+    "rate": 1472,
+    "none": 105,
+    "th_lo, rate": 43,
+    "al": 28,
+    "lift, gam_hi, box": 8,
+    "lift, gam_hi": 5,
+    "al, rate": 4,
+    "gam_hi, rate, box": 3,
+    "th_lo, al": 2,
+    "th_lo": 1,
+    "lift, gam_hi, rate, box": 1,
+    "gam_hi, gam_lo": 1
+   },
+   "rate_box_infeasible": 1572,
+   "ranges": {
+    "V": [
+     6.001519364960021,
+     14.992784506388691
+    ],
+    "gam_deg": [
+     -14.96835116800853,
+     14.964943978706083
+    ],
+    "th_deg": [
+     -14.990707825630428,
+     18.384478065304382
+    ],
+    "al_deg": [
+     -28.881649846025972,
+     4.983071208298834
+    ],
+    "Tc": [
+     0.035109037905898914,
+     37.32376514101484
+    ],
+    "Tr": [
+     0.39008317254894365,
+     118.83787172358075
+    ],
+    "h4_nom": [
+     0.027835513398088096,
+     140.1683537919513
+    ]
+   },
+   "level_over_c": {
+    "min": 228.34134333638752,
+    "median": 1733.5906520019846
+   },
+   "tstar": {
+    "max": 10.073727389934696,
+    "median": 0.14153169779631192,
+    "n_nan": 1572
+   },
+   "th_deg_hist": [
+    996,
+    397,
+    9,
+    3,
+    103,
+    137,
+    28
+   ],
+   "th_deg_hist_all": [
+    996,
+    1033,
+    845,
+    631,
+    330,
+    137,
+    28
+   ],
+   "h4_hist_bins": [
+    -1000000000.0,
+    0,
+    5,
+    10,
+    20,
+    40,
+    1000000000.0
+   ],
+   "h4_hist": [
+    0,
+    131,
+    122,
+    281,
+    470,
+    669
+   ],
+   "h4_hist_all": [
+    0,
+    270,
+    276,
+    581,
+    1072,
+    1801
+   ]
+  },
+  "feasible_frac_theta_in_joint_pitch_range": 0.9781420765027322,
+  "n_theta_in_joint_pitch_range": 2379,
+  "feasible_frac_level_le_100c": 1.0,
+  "n_level_le_100c": 89
+ },
+ "A_S_random_plants": {
+  "n": 4000,
+  "feasible": 2298,
+  "feasible_frac": 0.5745,
+  "infeasible": {
+   "n": 1702,
+   "iis_family_sets": {
+    "rate, th_lo": 1300,
+    "rate": 109,
+    "al, rate": 90,
+    "rate, th_hi": 68,
+    "al, th_lo": 51,
+    "box, gam_hi, lift": 44,
+    "box, gam_hi, lift, rate": 28,
+    "box, gam_hi, rate": 11,
+    "gam_hi, gam_lo": 1
+   },
+   "removal_sets": {
+    "rate": 1442,
+    "none": 137,
+    "th_lo, rate": 42,
+    "al": 29,
+    "lift, gam_hi": 21,
+    "lift": 18,
+    "al, rate": 4,
+    "gam_hi, rate, box": 4,
+    "lift, gam_hi, box": 3,
+    "th_lo, al": 1,
+    "gam_hi, gam_lo": 1
+   },
+   "rate_box_infeasible": 1572,
+   "ranges": {
+    "V": [
+     6.001519364960021,
+     14.992784506388691
+    ],
+    "gam_deg": [
+     -14.96835116800853,
+     14.964943978706083
+    ],
+    "th_deg": [
+     -14.990707825630428,
+     18.384478065304382
+    ],
+    "al_deg": [
+     -28.881649846025972,
+     4.983071208298834
+    ],
+    "Tc": [
+     0.035109037905898914,
+     37.32376514101484
+    ],
+    "Tr": [
+     0.39008317254894365,
+     118.83787172358075
+    ],
+    "h4_nom": [
+     0.027835513398088096,
+     140.1683537919513
+    ]
+   },
+   "level_over_c": {
+    "min": 156.5466709520439,
+    "median": 1720.0920905154762
+   },
+   "tstar": {
+    "max": 10.44580984515215,
+    "median": 0.27585912832873505,
+    "n_nan": 1572
+   },
+   "th_deg_hist": [
+    996,
+    407,
+    23,
+    8,
+    103,
+    137,
+    28
+   ],
+   "th_deg_hist_all": [
+    996,
+    1033,
+    845,
+    631,
+    330,
+    137,
+    28
+   ],
+   "h4_hist_bins": [
+    -1000000000.0,
+    0,
+    5,
+    10,
+    20,
+    40,
+    1000000000.0
+   ],
+   "h4_hist": [
+    0,
+    143,
+    133,
+    287,
+    469,
+    670
+   ],
+   "h4_hist_all": [
+    0,
+    270,
+    276,
+    581,
+    1072,
+    1801
+   ]
+  },
+  "feasible_frac_theta_in_joint_pitch_range": 0.9659520807061791,
+  "n_theta_in_joint_pitch_range": 2379,
+  "feasible_frac_level_le_100c": 1.0,
+  "n_level_le_100c": 89
+ },
+ "B_schedule": {
+  "n": 901,
+  "feasible": 901,
+  "feasible_frac": 1.0,
+  "u_t_largest_row_residual": -0.06003515468739007,
+  "u_t_meets_all_rows": true
+ },
+ "sampler": "uniform on V in [6, 15], gamma, theta in their bounds, Tc in [0, k_c], Tr in [0, k_r]; kept if x in S (nominal) and psi_5, psi_6 >= 0 (M1 gains); seed 21; random plants seed 22",
+ "time_s": 43.22430896759033
+}

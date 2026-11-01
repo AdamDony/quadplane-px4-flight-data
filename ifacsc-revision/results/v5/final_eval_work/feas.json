@@ -1,0 +1,399 @@
+{
+ "theta_q_deg": 8.498360655737704,
+ "n_A": 4000,
+ "n_B": 6000,
+ "shell_draws": 10067,
+ "time_s": 12.73591923713684,
+ "A": {
+  "feasible": 2317,
+  "frac": 0.57925,
+  "level_c_min": 4.8725773478221095,
+  "level_c_median": 1023.4937730762558
+ },
+ "B": {
+  "feasible": 5977,
+  "frac": 0.9961666666666666
+ },
+ "map_all": [
+  {
+   "log10_lo": -1.0,
+   "log10_hi": -0.5,
+   "n": 999,
+   "feasible": 999,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": -0.5,
+   "log10_hi": 0.0,
+   "n": 1007,
+   "feasible": 1007,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.0,
+   "log10_hi": 0.5,
+   "n": 1020,
+   "feasible": 1020,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.5,
+   "log10_hi": 1.0,
+   "n": 1005,
+   "feasible": 1005,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.0,
+   "log10_hi": 1.5,
+   "n": 750,
+   "feasible": 750,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.5,
+   "log10_hi": 2.0,
+   "n": 673,
+   "feasible": 673,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 2.0,
+   "log10_hi": 2.5,
+   "n": 755,
+   "feasible": 737,
+   "frac": 0.976158940397351
+  },
+  {
+   "log10_lo": 2.5,
+   "log10_hi": 3.0,
+   "n": 1507,
+   "feasible": 1225,
+   "frac": 0.8128732581287326
+  },
+  {
+   "log10_lo": 3.0,
+   "log10_hi": 3.5,
+   "n": 1952,
+   "feasible": 666,
+   "frac": 0.3411885245901639
+  },
+  {
+   "log10_lo": 3.5,
+   "log10_hi": 4.0,
+   "n": 121,
+   "feasible": 1,
+   "frac": 0.008264462809917356
+  },
+  {
+   "log10_lo": 4.0,
+   "log10_hi": 4.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 4.5,
+   "log10_hi": 5.0,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 5.0,
+   "log10_hi": null,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  }
+ ],
+ "map_theta_q": [
+  {
+   "log10_lo": -1.0,
+   "log10_hi": -0.5,
+   "n": 999,
+   "feasible": 999,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": -0.5,
+   "log10_hi": 0.0,
+   "n": 1007,
+   "feasible": 1007,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.0,
+   "log10_hi": 0.5,
+   "n": 1020,
+   "feasible": 1020,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.5,
+   "log10_hi": 1.0,
+   "n": 1005,
+   "feasible": 1005,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.0,
+   "log10_hi": 1.5,
+   "n": 750,
+   "feasible": 750,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.5,
+   "log10_hi": 2.0,
+   "n": 673,
+   "feasible": 673,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 2.0,
+   "log10_hi": 2.5,
+   "n": 743,
+   "feasible": 737,
+   "frac": 0.9919246298788694
+  },
+  {
+   "log10_lo": 2.5,
+   "log10_hi": 3.0,
+   "n": 1252,
+   "feasible": 1225,
+   "frac": 0.9784345047923323
+  },
+  {
+   "log10_lo": 3.0,
+   "log10_hi": 3.5,
+   "n": 737,
+   "feasible": 666,
+   "frac": 0.903663500678426
+  },
+  {
+   "log10_lo": 3.5,
+   "log10_hi": 4.0,
+   "n": 1,
+   "feasible": 1,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 4.0,
+   "log10_hi": 4.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 4.5,
+   "log10_hi": 5.0,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 5.0,
+   "log10_hi": null,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  }
+ ],
+ "map_A": [
+  {
+   "log10_lo": -1.0,
+   "log10_hi": -0.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": -0.5,
+   "log10_hi": 0.0,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 0.0,
+   "log10_hi": 0.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 0.5,
+   "log10_hi": 1.0,
+   "n": 2,
+   "feasible": 2,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.0,
+   "log10_hi": 1.5,
+   "n": 20,
+   "feasible": 20,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.5,
+   "log10_hi": 2.0,
+   "n": 78,
+   "feasible": 78,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 2.0,
+   "log10_hi": 2.5,
+   "n": 442,
+   "feasible": 430,
+   "frac": 0.9728506787330317
+  },
+  {
+   "log10_lo": 2.5,
+   "log10_hi": 3.0,
+   "n": 1408,
+   "feasible": 1135,
+   "frac": 0.8061079545454546
+  },
+  {
+   "log10_lo": 3.0,
+   "log10_hi": 3.5,
+   "n": 1930,
+   "feasible": 652,
+   "frac": 0.3378238341968912
+  },
+  {
+   "log10_lo": 3.5,
+   "log10_hi": 4.0,
+   "n": 120,
+   "feasible": 0,
+   "frac": 0.0
+  },
+  {
+   "log10_lo": 4.0,
+   "log10_hi": 4.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 4.5,
+   "log10_hi": 5.0,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 5.0,
+   "log10_hi": null,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  }
+ ],
+ "map_B": [
+  {
+   "log10_lo": -1.0,
+   "log10_hi": -0.5,
+   "n": 999,
+   "feasible": 999,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": -0.5,
+   "log10_hi": 0.0,
+   "n": 1007,
+   "feasible": 1007,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.0,
+   "log10_hi": 0.5,
+   "n": 1020,
+   "feasible": 1020,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 0.5,
+   "log10_hi": 1.0,
+   "n": 1003,
+   "feasible": 1003,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.0,
+   "log10_hi": 1.5,
+   "n": 730,
+   "feasible": 730,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 1.5,
+   "log10_hi": 2.0,
+   "n": 595,
+   "feasible": 595,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 2.0,
+   "log10_hi": 2.5,
+   "n": 313,
+   "feasible": 307,
+   "frac": 0.9808306709265175
+  },
+  {
+   "log10_lo": 2.5,
+   "log10_hi": 3.0,
+   "n": 99,
+   "feasible": 90,
+   "frac": 0.9090909090909091
+  },
+  {
+   "log10_lo": 3.0,
+   "log10_hi": 3.5,
+   "n": 22,
+   "feasible": 14,
+   "frac": 0.6363636363636364
+  },
+  {
+   "log10_lo": 3.5,
+   "log10_hi": 4.0,
+   "n": 1,
+   "feasible": 1,
+   "frac": 1.0
+  },
+  {
+   "log10_lo": 4.0,
+   "log10_hi": 4.5,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 4.5,
+   "log10_hi": 5.0,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  },
+  {
+   "log10_lo": 5.0,
+   "log10_hi": null,
+   "n": 0,
+   "feasible": 0,
+   "frac": null
+  }
+ ],
+ "level_c_le_1": {
+  "n": 2217,
+  "feasible": 2217
+ },
+ "level_c_le_2": {
+  "n": 2826,
+  "feasible": 2826
+ },
+ "smallest_infeasible_level_c": 164.05376694205404,
+ "smallest_infeasible_level_c_theta_q": 164.05376694205404
+}
