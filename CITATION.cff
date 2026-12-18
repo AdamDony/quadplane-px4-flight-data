@@ -26,10 +26,10 @@ keywords:
   - CFD
   - S1223 airfoil
 preferred-citation:
-  type: unpublished
+  type: article
   title: >-
-    Flight-Test Characterization and Design Implications of
-    Hover-to-Forward-Flight Transition for a Small Quadplane VTOL Aircraft
+    Flight-Test Characterization of Quadplane Hover-to-Forward-Flight
+    Transition: A Single-Flight Case Study
   authors:
     - family-names: Islam
       given-names: Md Azizul
@@ -39,5 +39,6 @@ preferred-citation:
       given-names: Mehedi
     - family-names: Hossain
       given-names: S. G. M.
+  journal: IEEE Journal on Miniaturization for Air and Space Systems
   year: 2026
-  notes: Journal manuscript under review
+  doi: 10.1109/JMASS.2026.3745464
