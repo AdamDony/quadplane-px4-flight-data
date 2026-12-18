@@ -11,12 +11,13 @@ transitions, Ansys Fluent CFD of the S1223 wing, gust-response cases,
 structural FEA, and the CAD geometry — with a Python toolkit that regenerates
 every figure below straight from the raw logs.
 
-> **Flight-Test Characterization and Design Implications of
-> Hover-to-Forward-Flight Transition for a Small Quadplane VTOL Aircraft**
+> **Flight-Test Characterization of Quadplane Hover-to-Forward-Flight
+> Transition: A Single-Flight Case Study**
 > Md Azizul Islam, Md Nur-A-Adam Dony\*, Mehedi Hasan, S. G. M. Hossain
-> \* Corresponding author — `mdony42@tntech.edu`
-> 📄 **[Read the paper (preprint PDF)](docs/preprint.pdf)**
-> Journal manuscript, 2026 (under review)
+> \* Corresponding author: `mdony42@tntech.edu`
+> *IEEE Journal on Miniaturization for Air and Space Systems*, 2026.
+> [doi:10.1109/JMASS.2026.3745464](https://doi.org/10.1109/JMASS.2026.3745464)
+> 📄 **[Preprint PDF](docs/preprint.pdf)**
 
 ![3-D flight path reconstructed from the PX4 local-position estimator](figures/trajectory_3d.png)
 
@@ -164,14 +165,15 @@ the paper (machine-readable metadata in [`CITATION.cff`](CITATION.cff)):
 ```bibtex
 @article{IslamDonyHossain2026Quadplane,
   author  = {Islam, Md Azizul and Dony, Md Nur-A-Adam and Hasan, Mehedi and Hossain, S. G. M.},
-  title   = {{Flight-Test Characterization and Design Implications of
-             Hover-to-Forward-Flight Transition for a Small Quadplane VTOL Aircraft}},
+  title   = {{Flight-Test Characterization of Quadplane Hover-to-Forward-Flight
+             Transition: A Single-Flight Case Study}},
+  journal = {IEEE Journal on Miniaturization for Air and Space Systems},
   year    = {2026},
-  note    = {Journal manuscript under review}
+  doi     = {10.1109/JMASS.2026.3745464}
 }
 ```
 
-Volume, pages, and DOI will be added on acceptance.
+Volume and pages will be added when the journal assigns them.
 
 ## License
 
